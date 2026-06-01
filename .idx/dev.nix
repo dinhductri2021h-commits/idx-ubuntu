@@ -73,19 +73,17 @@
       if [ "$SKIP_QCOW2_DOWNLOAD" -ne 1 ]; then
   if [ ! -f "$RAW_DISK" ]; then
     echo "Downloading disk..."
-    wget -O "$RAW_DISK" \
-      "https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img"
+    wget -O "$RAW_DISK" "https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img"
     qemu-img resize "$RAW_DISK" 13G
   else
-    echo "Disk already exists, skipping download."
+    echo "QCOW2 disk already exists, skipping download."
   fi
 
   if [ ! -f "$INIT" ]; then
     echo "Downloading cloudinit..."
-    wget -O "$INIT" \
-      "https://github.com/dinhductri2021h-commits/Archive/releases/download/Cloudinit/cloudinit.iso"
+    wget -O "$INIT" "https://github.com/dinhductri2021h-commits/Archive/releases/download/Cloudinit/cloudinit.iso"
   else
-    echo "Cloudinit already exists, skipping download."
+    echo "cloudinit, skipping download."
   fi
 else
   echo "SKIP_QCOW2_DOWNLOAD=1 → download logic skipped."
@@ -135,7 +133,7 @@ fi
   -device virtio-rng-pci \
   -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
   -drive if=pflash,format=raw,file="$OVMF_VARS" \
-  -drive file="$RAW_DISK",format=qcow2,if=virtio \
+  -drive file="$RAW_DISK",format=raw,if=virtio \
   -drive file="$INIT",media=cdrom,if=ide \
   -uuid e47ddb84-fb4d-46f9-b531-14bb15156336 \
   -vnc :0 \
