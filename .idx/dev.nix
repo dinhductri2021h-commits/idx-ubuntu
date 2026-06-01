@@ -73,22 +73,22 @@
       if [ "$SKIP_QCOW2_DOWNLOAD" -ne 1 ]; then
   if [ ! -f "$RAW_DISK" ]; then
     echo "Downloading disk..."
-    wget -O "$RAW_DISK" "https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img"
-    qemu-img resize $RAW_DISK 13G
+    wget -O "$RAW_DISK" \
+      "https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img"
+    qemu-img resize "$RAW_DISK" 13G
   else
-    echo "QCOW2 disk already exists, skipping download."
+    echo "Disk already exists, skipping download."
   fi
-else
-  echo "SKIP_QCOW2_DOWNLOAD=1 → QCOW2 logic skipped."
-fi
-if [ ! -f "$INIT" ]; then
+
+  if [ ! -f "$INIT" ]; then
     echo "Downloading cloudinit..."
-    wget -O "$INIT" "https://github.com/dinhductri2021h-commits/Archive/releases/download/Cloudinit/cloudinit.iso"
+    wget -O "$INIT" \
+      "https://github.com/dinhductri2021h-commits/Archive/releases/download/Cloudinit/cloudinit.iso"
   else
-    echo "cloudinit, skipping download."
+    echo "Cloudinit already exists, skipping download."
   fi
 else
-  echo "SKIP_QCOW2_DOWNLOAD=1 → cloudinit logic skipped."
+  echo "SKIP_QCOW2_DOWNLOAD=1 → download logic skipped."
 fi
 
 
